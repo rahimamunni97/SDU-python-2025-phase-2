@@ -104,3 +104,5 @@ if __name__ == "__main__":
     main(_backend)
 
     #additional code for the metrics' report
+    from phase2 import plot_metrics
+    plot_metrics()

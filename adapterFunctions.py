@@ -11,3 +11,36 @@ interface as closely as possible. Your task is to construct and manage the Deliv
 object behind these functions.
 
 """
+from phase2 import (
+    Point, Driver, DeliverySimulation,
+    RequestGenerator, NearestNeighborPolicy,
+    SimpleMutationRule
+)
+
+def init_simulation():
+    # ---- drivers ----
+    drivers = [
+        Driver(i, Point(50.0, 50.0), speed=2.0)
+        for i in range(5)
+    ]
+
+    # ---- components ----
+    policy = NearestNeighborPolicy()
+    generator = RequestGenerator(rate=0.3, width=100, height=100)
+    mutation = SimpleMutationRule()
+
+    # ---- simulation ----
+    sim = DeliverySimulation(
+        drivers=drivers,
+        dispatch_policy=policy,
+        generator=generator,
+        mutation_rule=mutation,
+        max_wait=30,
+        dt=1.0
+    )
+
+    return sim
+
+def step_simulation(sim):
+    sim.tick()
+    return sim.get_snapshot()
